@@ -1,0 +1,743 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
+}
+
+@layer base {
+  html {
+    min-height: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  a {
+    color: inherit;
+  }
+}
+
+@layer components {
+  #app {
+    min-height: 100%;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .sipagi-app-frame {
+    min-height: 100vh;
+    background: transparent;
+  }
+
+  .sipagi-shell-card {
+    border: 1px solid rgba(219, 223, 233, 0.86);
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 12px 32px rgba(37, 47, 74, 0.06);
+  }
+
+  .sipagi-brand-mark {
+    display: inline-flex;
+    height: 2.25rem;
+    width: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius);
+    background: var(--primary);
+    color: white;
+    font-family: var(--font-display);
+    font-weight: 800;
+    box-shadow: none;
+    font-size: 0.95rem;
+  }
+
+  .sipagi-brand-mark.compact {
+    height: 2rem;
+    width: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: none;
+    font-size: 0.82rem;
+  }
+
+  .sipagi-nav-section {
+    margin-bottom: 1.15rem;
+  }
+
+  .sipagi-nav-icon {
+    display: inline-flex;
+    height: 1.75rem;
+    width: 1.75rem;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--muted-foreground);
+    line-height: 1;
+  }
+
+  .sipagi-icon-svg {
+    height: 1.05rem;
+    width: 1.05rem;
+    flex: 0 0 auto;
+    color: currentColor;
+  }
+
+  .sipagi-search-icon {
+    height: 1rem;
+    width: 1rem;
+    color: var(--muted-foreground);
+  }
+
+  .sipagi-nav-label {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sipagi-status-card {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .sipagi-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: var(--muted-foreground);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .sipagi-status-row strong {
+    color: var(--color-green-500);
+    font-size: 0.72rem;
+  }
+
+  .sipagi-context-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.45rem;
+    color: var(--muted-foreground);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .sipagi-context-strip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .sipagi-context-strip span:not(:last-child)::after {
+    content: "";
+    height: 0.28rem;
+    width: 0.28rem;
+    border-radius: 999px;
+    background: var(--border);
+  }
+
+  .sipagi-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .topbar-right {
+    position: relative;
+  }
+
+  .sipagi-icon-action,
+  .sipagi-topbar-action {
+    display: inline-flex;
+    height: 2.5rem;
+    width: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.65rem;
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--muted-foreground);
+    font-weight: 800;
+    transition: color 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+
+  .sipagi-icon-action:hover,
+  .sipagi-topbar-action:hover {
+    border-color: rgba(27, 132, 255, 0.3);
+    background: color-mix(in oklab, var(--primary) 10%, transparent);
+    color: var(--primary);
+    box-shadow: 0 8px 18px rgba(27, 132, 255, 0.12);
+  }
+
+  .sipagi-user-menu {
+    display: inline-flex;
+    height: 2.5rem;
+    min-width: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.65rem;
+    border: 1px solid var(--border);
+    background: var(--background);
+    padding: 0.2rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .sipagi-user-menu:hover {
+    border-color: rgba(27, 132, 255, 0.3);
+    box-shadow: 0 8px 18px rgba(37, 47, 74, 0.08);
+  }
+
+  .sipagi-shell-popover {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.6rem);
+    z-index: 300;
+    width: min(18rem, 82vw);
+    border: 1px solid var(--border);
+    border-radius: 0.65rem;
+    background: var(--background);
+    padding: 0.85rem;
+    box-shadow: 0 18px 40px rgba(37, 47, 74, 0.16);
+  }
+
+  #headerContainer {
+    position: relative;
+  }
+
+  .kt-menu-item.active > .kt-menu-link {
+    border-radius: 0.5rem;
+    background: color-mix(in oklab, var(--primary) 8%, transparent);
+  }
+
+  .kt-menu-item.active > .kt-menu-link .kt-menu-title,
+  .kt-menu-item.active > .kt-menu-link .kt-menu-icon {
+    color: var(--primary);
+  }
+
+  .sipagi-content-scope {
+    min-width: 0;
+  }
+
+  .sipagi-shell-popover strong {
+    display: block;
+    color: var(--foreground);
+    font-size: 0.86rem;
+    font-weight: 800;
+  }
+
+  .sipagi-shell-popover p {
+    margin-top: 0.25rem;
+    color: var(--muted-foreground);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .sipagi-dashboard-layout {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .sipagi-card-heading {
+    display: grid;
+    min-width: 0;
+    align-items: start;
+    gap: 0.45rem;
+  }
+
+  .sipagi-card-heading > div {
+    min-width: 0;
+  }
+
+  .sipagi-card-heading h2 {
+    color: var(--foreground);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .sipagi-card-heading p {
+    margin-top: 0.25rem;
+    color: var(--muted-foreground);
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .sipagi-overview-header {
+    align-items: flex-start;
+  }
+
+  .sipagi-overview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .sipagi-overview-content {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .sipagi-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .sipagi-overview-metric {
+    min-height: 7.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--background);
+    padding: 0.95rem;
+  }
+
+  .sipagi-overview-metric.primary {
+    border-left: 3px solid var(--primary);
+  }
+
+  .sipagi-overview-metric.success {
+    border-left: 3px solid var(--color-green-500);
+  }
+
+  .sipagi-overview-metric.warning {
+    border-left: 3px solid var(--color-yellow-500);
+  }
+
+  .sipagi-overview-metric.neutral {
+    border-left: 3px solid var(--muted-foreground);
+  }
+
+  .sipagi-metric-value {
+    margin-top: 0.45rem;
+    color: var(--foreground);
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .sipagi-overview-secondary {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+    gap: 0.75rem;
+  }
+
+  .sipagi-panel {
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--muted);
+    padding: 0.95rem;
+  }
+
+  .sipagi-process-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+  }
+
+  .sipagi-process-list span {
+    border: 1px solid var(--border);
+    border-radius: 0.45rem;
+    background: var(--background);
+    padding: 0.48rem 0.62rem;
+    color: var(--foreground);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .sipagi-priority-list {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 0.8rem;
+  }
+
+  .sipagi-priority-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.6rem;
+  }
+
+  .sipagi-priority-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .sipagi-priority-item strong,
+  .sipagi-priority-item small {
+    display: block;
+  }
+
+  .sipagi-priority-item strong {
+    color: var(--foreground);
+    font-size: 0.86rem;
+    font-weight: 800;
+  }
+
+  .sipagi-priority-item small {
+    margin-top: 0.18rem;
+    color: var(--muted-foreground);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .sipagi-module-groups {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .sipagi-module-group {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .sipagi-section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .sipagi-section-head h3 {
+    color: var(--foreground);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  .sipagi-section-head.compact h3 {
+    font-size: 0.95rem;
+  }
+
+  .sipagi-module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .sipagi-module-card {
+    gap: 0.8rem;
+    padding: 1rem;
+  }
+
+  .sipagi-module-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .sipagi-card-title {
+    color: var(--foreground);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .sipagi-module-icon {
+    display: inline-flex;
+    height: 2rem;
+    width: 2rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.55rem;
+    border: 1px solid var(--border);
+    background: var(--muted);
+    color: var(--primary);
+    font-weight: 900;
+    margin-bottom: 0.6rem;
+  }
+
+  .sipagi-module-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .sipagi-feature-list {
+    display: grid;
+    gap: 0.35rem;
+    margin-left: 1rem;
+    color: var(--secondary-foreground);
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .sipagi-eyebrow {
+    color: var(--muted-foreground);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .sipagi-muted {
+    color: var(--muted-foreground);
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .sipagi-integration-status {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .sipagi-admin-sections {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .sipagi-admin-details summary {
+    display: flex;
+    min-height: 3.75rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.25rem;
+    list-style: none;
+  }
+
+  .sipagi-admin-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sipagi-admin-details summary strong,
+  .sipagi-admin-details summary small {
+    display: block;
+  }
+
+  .sipagi-admin-details summary strong {
+    color: var(--foreground);
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 800;
+  }
+
+  .sipagi-admin-details summary small {
+    margin-top: 0.2rem;
+    color: var(--muted-foreground);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .sipagi-admin-details[open] summary {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sipagi-table-scroll {
+    overflow-x: auto;
+  }
+
+  .sipagi-wide-table {
+    min-width: 1320px;
+  }
+
+  .sipagi-status {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.28rem 0.58rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .sipagi-status.neutral {
+    background: var(--muted);
+    color: var(--secondary-foreground);
+  }
+
+  .sipagi-status.primary {
+    background: color-mix(in oklab, var(--primary) 10%, transparent);
+    color: var(--primary);
+  }
+
+  .sipagi-status.success {
+    background: color-mix(in oklab, var(--color-green-500) 16%, transparent);
+    color: var(--color-green-600);
+  }
+
+  .sipagi-status.warning {
+    background: color-mix(in oklab, var(--color-yellow-500) 16%, transparent);
+    color: var(--color-yellow-700);
+  }
+
+  .sipagi-status.danger {
+    background: color-mix(in oklab, var(--destructive) 10%, transparent);
+    color: var(--destructive);
+  }
+
+  .sipagi-metric {
+    border: 1px solid var(--border);
+    border-radius: 0.65rem;
+    background: var(--background);
+    padding: 1rem;
+    box-shadow: 0 10px 22px rgba(37, 47, 74, 0.05);
+  }
+
+  .sipagi-metric.primary {
+    border-color: rgba(27, 132, 255, 0.22);
+  }
+
+  .sipagi-metric.success {
+    border-color: rgba(23, 198, 83, 0.22);
+  }
+
+  .sipagi-metric.warning {
+    border-color: rgba(246, 177, 0, 0.28);
+  }
+
+  .sipagi-metric.danger {
+    border-color: rgba(248, 40, 90, 0.24);
+  }
+
+  .sipagi-table-toolbar {
+    display: grid;
+    grid-template-columns: minmax(210px, 0.8fr) minmax(260px, 1fr) auto;
+    gap: 0.8rem;
+    align-items: end;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.65rem;
+    background: var(--muted);
+    padding: 0.9rem;
+  }
+
+  .sipagi-table-toolbar-copy h3 {
+    color: var(--foreground);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 800;
+  }
+
+  .sipagi-table-toolbar-copy p {
+    margin-top: 0.25rem;
+    color: var(--muted-foreground);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .sipagi-table-filters,
+  .sipagi-table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .sipagi-table-filters .erp-toolbar {
+    display: flex;
+    flex: 1 1 auto;
+    gap: 0.55rem;
+    margin: 0;
+  }
+
+  .sipagi-table-filters .erp-input,
+  .sipagi-table-filters .erp-select {
+    min-width: 150px;
+  }
+
+  .sipagi-table-actions {
+    justify-content: flex-end;
+  }
+
+  .sipagi-state {
+    min-height: 15rem;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.85rem;
+  }
+
+  .sipagi-state h3 {
+    color: var(--foreground);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  .sipagi-state p {
+    color: var(--muted-foreground);
+    font-weight: 600;
+  }
+
+  .sipagi-state.error {
+    border-color: rgba(248, 40, 90, 0.34);
+    background: color-mix(in oklab, var(--destructive) 5%, transparent);
+  }
+
+  .sipagi-state-spinner {
+    height: 2.25rem;
+    width: 2.25rem;
+    border-radius: 999px;
+    border: 3px solid var(--border);
+    border-top-color: var(--primary);
+    animation: spin 0.9s linear infinite;
+  }
+
+  .sipagi-summary-row {
+    margin-bottom: 1rem;
+  }
+
+  @media (max-width: 1180px) {
+    .sipagi-table-toolbar {
+      grid-template-columns: 1fr;
+    }
+
+    .sipagi-table-actions {
+      justify-content: flex-start;
+    }
+
+    .sipagi-overview-grid,
+    .sipagi-overview-secondary,
+    .sipagi-module-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .sipagi-overview-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .sipagi-overview-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sipagi-card-heading,
+    .sipagi-overview-actions,
+    .sipagi-admin-details summary {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  }
+}
